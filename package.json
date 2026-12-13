@@ -1,0 +1,16 @@
+{
+  "name": "level21-website",
+  "version": "3.0.0",
+  "description": "LEVEL 21\u00ae \u2014 Beyond the Obvious. Independent Business Growth & Digital Strategy Studio.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,40 @@
+# LEVEL 21® (level21.co)
+> LEVEL 21® — Beyond the Obvious | Think. Build. Distribute. Scale.
+> Independent Business Growth & Digital Strategy Studio
+> Base: Pune, Maharashtra, India | Working Globally
+
+## Locked Visual & Brand Identity
+- Primary Surfaces: Editorial Ivory (#F3F2ED) alternating with Obsidian (#111111) and Charcoal (#252525)
+- Secondary Accent & Contrast: Silver Grey (#929292), Mist (#D0D0CD), Pure White (#FFFFFF)
+- Typography: Bold geometric sans-serif paired with contrasting italic serif punch words
+
+## Core Ideology
+"What if the problem was never the idea? What if it was everything around it—the market, the positioning, the execution, and the decisions that determine what happens next?"
+"Everyone is building. We're building what comes after."
+"Building is easy. Building something that lasts is different."
+"A website isn't a business strategy. An application isn't a growth strategy. Simply existing online doesn't mean your brand is growing."
+"We make digital work harder for your business."
+
+## The Four Pillars
+1. 01 / MARKET INTELLIGENCE (Understand the Opportunity):
+   Market & demand validation, competitive teardowns & benchmarking, category & brand positioning, annual growth roadmaps & trend tracking.
+2. 02 / BRAND & MARKET PRESENCE (Make the Market Notice):
+   Visual identity & editorial design systems; thesis-driven SMM & organic funnels across LinkedIn, Instagram, X/Threads, and Reddit (organic validation before paid scale, zero-agenda relationship loops); short-form video, commercial shoots & copywriting; The Discoverability Stack (SEO, AEO, GEO); and targeted paid acquisition + share-of-voice tracking.
+3. 03 / TECHNOLOGY & SYSTEMS (Turn Possibilities Into Systems):
+   UX/UI & product architecture, full-stack websites & web apps/SaaS/e-commerce, mobile apps (iOS/Android), cloud deployment/DNS/SSL/security, integrations/automation/AI systems, and post-launch maintenance, Core Web Vitals speed, JSON-LD schema, /llms.txt, and CRO.
+4. 04 / FINANCIAL STRATEGY & OPPORTUNITY (Allocate & Expand):
+   "Sometimes growth isn't about having more. It's about using what you have differently." Resource allocation & operational leverage, business expansion & new venture exploration, with distinct, transparently disclosed arrangements separating advisory/education from any direct capital or partnership participation within applicable regulatory frameworks.
+
+## LEVEL 21 Founders Room (Pune)
+Zero-agenda builder and operator ecosystem starting in Pune, expanding nationwide:
+- Gen-Z founders (~21) actively building or preparing to launch
+- Engineers, marketers, creatives, and data operators working on strong ideas
+- Early-stage investors connecting with ambitious builders early
+- Established business leaders open to sharing perspective, backing ventures, or hiring sharp talent directly
+No overpriced tickets. No rehearsed panels.
+
+## Ownership & Contact
+- Clients retain direct ownership of domains, codebases, creative assets, and ad/data accounts from day one.
+- Website: https://level21.co
+- Email: hello@level21.co
+- Intake API: POST /api/intake
