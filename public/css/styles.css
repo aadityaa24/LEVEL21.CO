@@ -78,43 +78,192 @@ body {
   }
 }
 
-/* Preloader */
+/* Preloader & Shared-Element Header Coordination */
+html.l21-no-preloader #preloader {
+  display: none !important;
+}
+html.l21-preloading,
+html.l21-preloading body {
+  overflow: hidden;
+  height: 100%;
+}
+html.l21-preloading .site-header {
+  z-index: 1010;
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none;
+}
+html.l21-preloading .site-header .l21-logo-header {
+  opacity: 0;
+}
+html.l21-preloading .site-header .micro-tag,
+html.l21-preloading .site-header .nav-links,
+html.l21-preloading .site-header .header-actions {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.l21-preloading.l21-header-reveal .site-header .micro-tag,
+html.l21-preloading.l21-header-reveal .site-header .nav-links,
+html.l21-preloading.l21-header-reveal .site-header .header-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .preloader {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: radial-gradient(circle at 75% 25%, var(--charcoal) 0%, var(--obsidian) 72%);
-  color: var(--white);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 2.25rem clamp(1.25rem, 4.5vw, 4rem);
+  overflow: hidden;
+  user-select: none;
 }
-.preloader-brand {
-  margin: auto;
+.preloader-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: #111111;
+}
+.preloader-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
+}
+.liquid-chrome-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+}
+.preloader-chrome-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 26% 52% at 96% 48%, rgba(216, 216, 216, 0.14), transparent 72%),
+    radial-gradient(ellipse 18% 36% at 92% 24%, rgba(255, 255, 255, 0.08), transparent 68%),
+    radial-gradient(ellipse 20% 34% at 94% 76%, rgba(146, 146, 146, 0.10), transparent 70%);
+}
+.preloader.is-fallback .liquid-chrome-canvas {
+  display: none;
+}
+.preloader.is-fallback .preloader-chrome-fallback {
+  display: block;
+  animation: chromeFallbackDrift 14s ease-in-out infinite alternate;
+}
+@keyframes chromeFallbackDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+  100% { transform: translate3d(-1%, 1.2%, 0) scale(1.03); opacity: 1; }
+}
+
+.preloader-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  padding: 2rem clamp(1.25rem, 4.5vw, 4rem);
+}
+
+/* Stage 1: Geometric Countdown */
+.preloader-countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.countdown-track {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', var(--font-geo);
+  font-size: clamp(4.75rem, 14vw, 9.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.digit-slot {
+  position: relative;
+  display: inline-block;
+  height: 1.1em;
+  line-height: 1.1em;
+  overflow: hidden;
   text-align: center;
 }
+.digit-units {
+  width: 0.66em;
+}
+.digit-tens {
+  width: 0;
+  opacity: 0;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.digit-tens.is-visible {
+  width: 0.66em;
+  opacity: 1;
+}
+.digit-glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+/* Stage 3-7: Centered Identity & Tagline */
+.preloader-identity {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
 .l21-logo-preloader {
-  width: clamp(240px, 44vw, 500px);
+  width: clamp(210px, 42vw, 480px);
   height: auto;
   display: block;
-  color: var(--white);
+  color: #FFFFFF;
+  transform-origin: top left;
+  will-change: transform, opacity, color;
 }
-.preloader-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.preloader-tagline {
+  margin-top: clamp(1rem, 2.2vw, 1.45rem);
   font-family: var(--font-geo);
-  font-size: 11px;
+  font-size: clamp(9px, 1.15vw, 12px);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: clamp(0.22em, 0.9vw, 0.38em);
+  text-indent: clamp(0.22em, 0.9vw, 0.38em);
   text-transform: uppercase;
-  color: var(--silver);
-  border-top: 1px solid rgba(146, 146, 146, 0.24);
-  padding-top: 1.1rem;
+  color: #FFFFFF;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(10px);
+  will-change: transform, opacity;
 }
 
 /* Sticky Header */
@@ -230,7 +379,8 @@ body {
   .mobile-menu-btn { display: none; }
 }
 @media (max-width: 639px) {
-  .header-cta { display: none; }
+  .site-header .header-cta { display: none; }
+  .brand-lockup .micro-tag { display: none; }
 }
 
 .mobile-nav-drawer {
